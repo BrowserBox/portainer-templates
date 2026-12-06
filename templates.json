@@ -1,0 +1,61 @@
+{
+  "version": "3",
+  "templates": [
+    {
+      "id": 1,
+      "type": 3,
+      "title": "BrowserBox (BYOL)",
+      "description": "Commercial remote browser isolation you host yourself (not open source; bring your own BrowserBox license key).",
+      "note": "BrowserBox is commercial software, not open source, and will exit without a valid <b>LICENSE_KEY</b>. Get a license or evaluation (14-day free evaluation for validated organizations; paid 7-day evaluation also available) at <a href=\"https://browserbox.io/go/cat-portainer?to=evaluate\" target=\"_blank\">browserbox.io/go/cat-portainer</a>.<br><br><b>Requirements:</b><br>1. Four distinct HTTPS hostnames (<b>BBX_HOST_MAIN</b>, <b>BBX_HOST_AUDIO</b>, <b>BBX_HOST_DOCS</b>, <b>BBX_HOST_DEVTOOLS</b>) forwarded with WebSocket support by your reverse proxy to host port <b>BBX_PORT</b> (default 8080; internal Nginx returns HTTP 421 for unknown hosts).<br>2. At least 4 GB RAM. The stack enables <code>shm_size: 1gb</code> and <code>cap_add: SYS_NICE</code> (which Portainer v3 type 1 single-container templates cannot express).<br>3. The authenticated viewer URL is written to <code>/home/bbuser/.config/dosaygo/bbpro/login.link</code> inside the <code>browserbox_home</code> volume.",
+      "categories": ["Security", "Browser"],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/BrowserBox/portainer-templates/main/browserbox.png",
+      "repository": {
+        "url": "https://github.com/BrowserBox/portainer-templates",
+        "stackfile": "stacks/browserbox/docker-compose.yml"
+      },
+      "env": [
+        {
+          "name": "LICENSE_KEY",
+          "label": "BrowserBox License Key (BYOL)",
+          "description": "Commercial software, not open source. Required license key. Get a key or evaluation at https://browserbox.io/go/cat-portainer?to=evaluate"
+        },
+        {
+          "name": "BBX_TEST_AGREEMENT",
+          "default": "true",
+          "preset": true
+        },
+        {
+          "name": "BBX_HOST_MAIN",
+          "label": "Main Browser Hostname",
+          "default": "browser.example.com",
+          "description": "HTTPS hostname for the main BrowserBox UI."
+        },
+        {
+          "name": "BBX_HOST_AUDIO",
+          "label": "Audio Hostname",
+          "default": "audio.example.com",
+          "description": "Second distinct HTTPS hostname for BrowserBox audio."
+        },
+        {
+          "name": "BBX_HOST_DOCS",
+          "label": "Documents Hostname",
+          "default": "docs.example.com",
+          "description": "Third distinct HTTPS hostname for BrowserBox documents."
+        },
+        {
+          "name": "BBX_HOST_DEVTOOLS",
+          "label": "DevTools Hostname",
+          "default": "devtools.example.com",
+          "description": "Fourth distinct HTTPS hostname for BrowserBox DevTools."
+        },
+        {
+          "name": "BBX_PORT",
+          "label": "Host HTTP Port",
+          "default": "8080",
+          "description": "Host port forwarded to container ingress port 8080 behind your HTTPS reverse proxy."
+        }
+      ]
+    }
+  ]
+}
